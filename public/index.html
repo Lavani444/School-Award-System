@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silvies Club Dashboard - Simplified Merit System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🏆 Silvies Club Dashboard</h1>
+                <div class="system-info">
+                    <span class="version">v2.0 - Simplified Merit System</span>
+                    <div id="connectionStatus" class="connection-status">
+                        <span id="statusText">Checking connection...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab-button" onclick="showTab('learners')">Learners</button>
+            <button class="tab-button" onclick="showTab('teachers')">Teachers</button>
+            <button class="tab-button" onclick="showTab('leaderboard')">Leaderboard</button>
+            <button class="tab-button" onclick="showTab('assign-merits')">Merit Activity</button>
+            <button class="tab-button" onclick="showTab('merit-codes')">Merit Codes</button>
+            <button class="tab-button" onclick="showTab('debug')">Debug</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">Total Learners</div>
+                    <div class="stat-value" id="totalLearners">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Total Teachers</div>
+                    <div class="stat-value" id="totalTeachers">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Merit Entries</div>
+                    <div class="stat-value" id="totalMerits">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">Total Merit Points</div>
+                    <div class="stat-value" id="totalPoints">0</div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-section">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="showModal('groupMeritModal')">Group Merit Assignment</button>
+                        <button class="btn btn-secondary" onclick="showTab('learners')">Manage Learners</button>
+                        <button class="btn btn-secondary" onclick="showTab('merit-codes')">View Merit Codes</button>
+                        <button class="btn btn-secondary" onclick="showTab('leaderboard')">View Leaderboard</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div id="clubStats" class="club-stats">
+                        <h4>Club Distribution</h4>
+                        <div class="loading">Loading club statistics...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learners Tab -->
+        <div id="learners" class="tab-content">
+            <div class="section-header">
+                <h2>Manage Learners</h2>
+                <button class="btn btn-primary" onclick="showModal('addLearnerModal')">Add New Learner</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-row">
+                    <input type="text" id="learnerSearch" placeholder="Search learners..." class="form-control">
+                    <select id="gradeFilter" class="form-control">
+                        <option value="">All Grades</option>
+                    </select>
+                    <select id="teacherFilter" class="form-control">
+                        <option value="">All Teachers</option>
+                    </select>
+                    <select id="clubFilter" class="form-control">
+                        <option value="">All Clubs</option>
+                        <option value="No Club">No Club</option>
+                        <option value="Blue Club - Perseverance">Blue Club - Perseverance</option>
+                        <option value="Red Club - Integrity">Red Club - Integrity</option>
+                        <option value="White Club - Excellence">White Club - Excellence</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="filterLearners()">Filter</button>
+                    <button class="btn btn-outline" onclick="clearFilters()">Clear</button>
+                </div>
+            </div>
+
+            <div id="learnersContent" class="content-area">
+                <div class="loading">Loading learners...</div>
+            </div>
+        </div>
+
+        <!-- Teachers Tab -->
+        <div id="teachers" class="tab-content">
+            <div class="section-header">
+                <h2>Manage Teachers</h2>
+                <button class="btn btn-primary" onclick="showModal('addTeacherModal')">Add New Teacher</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-row">
+                    <input type="text" id="teacherSearch" placeholder="Search teachers..." class="form-control">
+                    <button class="btn btn-secondary" onclick="filterTeachers()">Filter</button>
+                </div>
+            </div>
+
+            <div id="teachersContent" class="content-area">
+                <div class="loading">Loading teachers...</div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Tab -->
+        <div id="leaderboard" class="tab-content">
+            <div class="section-header">
+                <h2>Leaderboard</h2>
+            </div>
+
+            <div class="filters">
+                <div class="filter-row">
+                    <select id="limitFilter" class="form-control">
+                        <option value="10">Top 10</option>
+                        <option value="20" selected>Top 20</option>
+                        <option value="50">Top 50</option>
+                        <option value="100">Top 100</option>
+                    </select>
+                    <select id="clubLeaderboardFilter" class="form-control">
+                        <option value="">All Clubs</option>
+                        <option value="Blue Club - Perseverance">Blue Club Only</option>
+                        <option value="Red Club - Integrity">Red Club Only</option>
+                        <option value="White Club - Excellence">White Club Only</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="loadLeaderboard()">Refresh</button>
+                </div>
+            </div>
+
+            <div id="leaderboardContent" class="content-area">
+                <div class="loading">Loading leaderboard...</div>
+            </div>
+        </div>
+
+        <!-- Merit Activity Tab -->
+        <div id="assign-merits" class="tab-content">
+            <div class="section-header">
+                <h2>Merit Activity</h2>
+                <button class="btn btn-primary" onclick="showModal('groupMeritModal')">Group Merit Assignment</button>
+            </div>
+
+            <div class="merit-system-info">
+                <div class="info-card">
+                    <h4>Simplified Merit System</h4>
+                    <div class="system-details">
+                        <div>• Each merit = 1 point</div>
+                        <div>• 50-124 points = Blue Club (Perseverance)</div>
+                        <div>• 125-224 points = Red Club (Integrity)</div>
+                        <div>• 225+ points = White Club (Excellence)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Recent Merit Activity</h3>
+                <div id="meritsContent" class="content-area">
+                    <div class="loading">Loading recent merit activity...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Merit Codes Tab -->
+        <div id="merit-codes" class="tab-content">
+            <div class="section-header">
+                <h2>Merit Codes Directory</h2>
+                <button class="btn btn-primary" onclick="showModal('groupMeritModal')">Assign to Group</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-row">
+                    <input type="text" id="meritSearch" placeholder="Search merit codes..." class="form-control" onkeyup="filterMeritCodes()">
+                    <select id="categoryFilter" class="form-control" onchange="filterMeritCodes()">
+                        <option value="">All Categories</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="filterMeritCodes()">Filter</button>
+                </div>
+            </div>
+
+            <div class="merit-codes-info">
+                <div class="info-banner">
+                    <strong>How to use:</strong> Click on any merit code card to use it for group assignment, or use the code number when assigning individual merits.
+                </div>
+            </div>
+
+            <div id="meritCodesContent" class="content-area">
+                <div class="loading">Loading merit codes...</div>
+            </div>
+        </div>
+
+        <!-- Debug Tab -->
+        <div id="debug" class="tab-content">
+            <div class="section-header">
+                <h2>Debug Information</h2>
+                <button class="btn btn-secondary" onclick="loadDebugInfo()">Refresh</button>
+            </div>
+
+            <div id="debugContent" class="content-area">
+                <div class="loading">Loading debug information...</div>
+            </div>
+        </div>
+
+        <!-- Add Learner Modal -->
+        <div id="addLearnerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Learner</h3>
+                    <button class="btn-close" onclick="closeModal('addLearnerModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="newLearnerFirstName">First Name *</label>
+                        <input type="text" id="newLearnerFirstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newLearnerLastName">Last Name *</label>
+                        <input type="text" id="newLearnerLastName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newLearnerGrade">Grade</label>
+                        <select id="newLearnerGrade" class="form-control">
+                            <option value="">Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newLearnerClass">Class</label>
+                        <input type="text" id="newLearnerClass" class="form-control" placeholder="e.g., 8A, 9B">
+                    </div>
+                    <div class="form-group">
+                        <label for="newLearnerTeacher">Teacher</label>
+                        <select id="newLearnerTeacher" class="form-control">
+                            <option value="">Select Teacher</option>
+                        </select>
+                    </div>
+                    <div id="learnerFormMessage" class="message-area"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="addLearner()">Add Learner</button>
+                    <button class="btn btn-secondary" onclick="closeModal('addLearnerModal')">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Teacher Modal -->
+        <div id="addTeacherModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Teacher</h3>
+                    <button class="btn-close" onclick="closeModal('addTeacherModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="newTeacherFirstName">First Name *</label>
+                        <input type="text" id="newTeacherFirstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newTeacherLastName">Last Name *</label>
+                        <input type="text" id="newTeacherLastName" class="form-control" required>
+                    </div>
+                    <div id="teacherFormMessage" class="message-area"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="addTeacher()">Add Teacher</button>
+                    <button class="btn btn-secondary" onclick="closeModal('addTeacherModal')">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Group Merit Assignment Modal -->
+        <div id="groupMeritModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h3>Group Merit Assignment</h3>
+                    <button class="btn-close" onclick="closeModal('groupMeritModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="groupMeritCode">Merit Code *</label>
+                        <input type="number" id="groupMeritCode" class="form-control" 
+                               placeholder="Enter merit code (e.g., 101, 201, 301)" 
+                               min="100" max="999" required>
+                        <div class="form-help">
+                            Visit the Merit Codes tab to see all available codes, or click on a merit code card to auto-fill this field.
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="groupGrade">Grade *</label>
+                        <select id="groupGrade" class="form-control" onchange="loadGroupMeritData()" required>
+                            <option value="">Select Grade</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="groupTeacher">Awarded By (Optional)</label>
+                        <select id="groupTeacher" class="form-control">
+                            <option value="">Select Teacher</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Select Students:</label>
+                        <div id="groupStudentList" class="student-selection">
+                            <div class="loading">Select a grade first</div>
+                        </div>
+                    </div>
+                    
+                    <div id="groupMeritMessage" class="message-area"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="assignGroupMerit()">Assign Merit to Selected Students</button>
+                    <button class="btn btn-secondary" onclick="closeModal('groupMeritModal')">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

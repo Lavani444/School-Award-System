@@ -1,0 +1,18 @@
+# Node modules
+node_modules/
+
+# Data files (Excel, DB)
+data/
+*.xlsx
+*.db
+
+# Environment files
+.env
+
+# Logs and temp files
+*.log
+*.tmp
+
+# System files
+.DS_Store
+Thumbs.db

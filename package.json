@@ -1,0 +1,36 @@
+{
+  "name": "silvies-club-merit-system",
+  "version": "2.0.0",
+  "description": "Simplified Merit Management System for Schools",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
+    "init": "node server/initDatabase.js",
+    "import": "node server/importData.js",
+    "reset": "npm run init && npm run import",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "merit-system",
+    "school-management",
+    "student-tracking",
+    "nodejs",
+    "sqlite"
+  ],
+  "author": "Silvies Club Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "sqlite3": "^5.1.6",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
